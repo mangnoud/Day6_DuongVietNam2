@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Day6_DuongVietNam2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 public class MovieController : Controller
 {
@@ -13,11 +14,12 @@ public class MovieController : Controller
     }
 
     // GET: MOVIES
+    [AllowAnonymous]
     public async Task<IActionResult> Index()    
     {
         return View(await _context.Movie.ToListAsync());
     }
-
+    [Authorize(Roles = "Admin")]
     // GET: MOVIES/Details/5
     public async Task<IActionResult> Details(int? id)
     {
@@ -35,13 +37,13 @@ public class MovieController : Controller
 
         return View(movie);
     }
-
+    [Authorize(Roles = "Admin")]
     // GET: MOVIES/Create
     public IActionResult Create()
     {
         return View();
     }
-
+    [Authorize(Roles = "Admin")]
     // POST: MOVIES/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
@@ -57,7 +59,7 @@ public class MovieController : Controller
         }
         return View(movie);
     }
-
+    [Authorize(Roles = "Admin")]
     // GET: MOVIES/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
@@ -73,7 +75,7 @@ public class MovieController : Controller
         }
         return View(movie);
     }
-
+    [Authorize(Roles = "Admin")]
     // POST: MOVIES/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
@@ -108,7 +110,7 @@ public class MovieController : Controller
         }
         return View(movie);
     }
-
+    [Authorize(Roles = "Admin")]
     // GET: MOVIES/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
@@ -126,7 +128,7 @@ public class MovieController : Controller
 
         return View(movie);
     }
-
+    [Authorize(Roles = "Admin")]
     // POST: MOVIES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
